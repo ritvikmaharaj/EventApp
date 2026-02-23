@@ -1,0 +1,55 @@
+﻿@model EventApp.Models.Registration
+
+@{
+    ViewData["Title"] = "Create Registration";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+           
+            <div class="form-group">
+                <h6>Full Name</h6>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            
+            <div class="form-group">
+                <h6>Email</h6>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+          
+            <div class="form-group">
+                <h6>Select Event</h6>
+                <select asp-for="EventsId" class="form-control" asp-items="@(ViewData["EventsId"] as SelectList)">
+                    <option value="">-- Select Event --</option>
+                </select>
+                <span asp-validation-for="EventsId" class="text-danger"></span>
+            </div>
+
+        
+            <div class="form-group mt-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
